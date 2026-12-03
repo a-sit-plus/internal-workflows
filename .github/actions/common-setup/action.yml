@@ -24,6 +24,10 @@ inputs:
     description: 'Xcode version to select when setup-xcode is true (e.g. "26.1", "latest-stable"). Empty uses the default.'
     required: false
     default: ""
+  java-version:
+    description: 'Version of the Java distribution. Empty uses the default.'
+    required: false
+    default: "17"
 
 runs:
   using: "composite"
@@ -40,7 +44,7 @@ runs:
       uses: actions/setup-java@v5
       with:
         distribution: temurin
-        java-version: "17"
+        java-version: ${{ inputs.java-version }}
 
     - name: Setup Xcode
       if: ${{ runner.os == 'macOS' &&  inputs.setup-xcode == 'true' }}
