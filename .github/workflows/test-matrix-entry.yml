@@ -50,6 +50,11 @@ on:
         required: false
         default: ''
         type: string
+      java-version:
+        description: "Java version to set up; empty uses the default of common-setup (17)"
+        required: false
+        default: ""
+        type: string
       report-path:
         description: Glob for test result XML files
         type: string
@@ -82,6 +87,7 @@ jobs:
           enable-kvm: ${{ inputs.enable-kvm }}
           setup-xcode: ${{ inputs.setup-xcode }}
           xcode-version: ${{ inputs.xcode-version }}
+          java-version: ${{ inputs.java-version }}
 
       - name: Run tests
         shell: 'bash'

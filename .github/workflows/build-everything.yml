@@ -18,6 +18,11 @@ on:
         required: false
         default: ''
         type: string
+      java-version:
+        description: "Java version to set up; empty uses the default of common-setup (17)"
+        required: false
+        default: ""
+        type: string
       build-matrix-runner:
         description: 'Name of target runner to parse build matrix; defaults to ubuntu-latest'
         required: false
@@ -44,6 +49,7 @@ jobs:
       module: ${{ matrix.module }}
       kotlin-version: ${{ inputs.kotlin-version }}
       testballoon-version: ${{ inputs.testballoon-version }}
+      java-version: ${{ inputs.java-version }}
 
   build-xc:
     name: Build XCFramework - ${{ matrix.module }}
@@ -58,3 +64,4 @@ jobs:
       artifact-name: ${{ matrix.artifactName }}
       kotlin-version: ${{ inputs.kotlin-version }}
       testballoon-version: ${{ inputs.testballoon-version }}
+      java-version: ${{ inputs.java-version }}

@@ -25,9 +25,9 @@ inputs:
     required: false
     default: ""
   java-version:
-    description: 'Version of the Java distribution. Empty uses the default.'
+    description: 'Java version to set up (e.g. "17", "21"). Empty uses the default (17).'
     required: false
-    default: "17"
+    default: ""
 
 runs:
   using: "composite"
@@ -44,7 +44,7 @@ runs:
       uses: actions/setup-java@v5
       with:
         distribution: temurin
-        java-version: ${{ inputs.java-version }}
+        java-version: ${{ inputs.java-version || '17' }}
 
     - name: Setup Xcode
       if: ${{ runner.os == 'macOS' &&  inputs.setup-xcode == 'true' }}
