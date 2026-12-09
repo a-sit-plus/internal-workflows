@@ -28,6 +28,11 @@ on:
         required: false
         default: ""
         type: string
+      java-version:
+        description: "Java version to set up; empty uses the default of common-setup (17)"
+        required: false
+        default: ""
+        type: string
 
 jobs:
   select-entry:
@@ -72,3 +77,4 @@ jobs:
       enable-kvm: ${{ needs.select-entry.outputs.enableKvm == 'true' }}
       kotlin-version: ${{ inputs.kotlin-version }}
       testballoon-version: ${{ inputs.testballoon-version }}
+      java-version: ${{ inputs.java-version }}

@@ -21,6 +21,11 @@ on:
         required: false
         default: ""
         type: string
+      java-version:
+        description: "Java version to set up; empty uses the default of common-setup (17)"
+        required: false
+        default: ""
+        type: string
 
 jobs:
   build:
@@ -37,6 +42,7 @@ jobs:
         uses: a-sit-plus/internal-workflows/.github/actions/common-setup@main
         with:
           token: ${{ secrets.token }}
+          java-version: ${{ inputs.java-version }}
 
       - name: Build jar
         run: ./gradlew assemble
